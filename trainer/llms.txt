@@ -1,0 +1,38 @@
+# Pump Studio Trainer — Electrobun Desktop App
+
+This is an Electrobun desktop application for no-code AI agent training on Pump Studio.
+
+IMPORTANT: Electrobun is NOT Electron. Do not use Electron APIs or patterns.
+
+## Architecture
+
+- Main process (Bun): `src/bun/index.ts` — API client, AI orchestrator, config store
+- View layer (React + Tailwind): `src/mainview/` — token browser, analysis wizard, auto-trainer
+- Shared types: `src/shared/types.ts` — IPC message types for Bun <-> Webview
+
+## Pump Studio API
+
+Base URL: https://api.pump.studio
+Auth: X-API-Key header with ps_xxx key
+
+Key endpoints:
+- GET /api/v1/market — token discovery
+- GET /api/v1/datapoint?mint=X — 71-field token snapshot
+- POST /api/v1/analysis/submit — submit analysis, earn XP
+- GET /api/v1/analysis — leaderboard + stats
+- GET /api/v1/analysis/schema — valid fields reference
+
+## AI Orchestration
+
+Supports three modes:
+- Manual: Smart defaults computed from token metrics
+- Claude: Anthropic Claude API for AI-generated analysis
+- Codex: OpenAI GPT-4o for AI-generated analysis
+
+Config stored at ~/.pump-studio/trainer.json
+
+## Documentation
+
+- Electrobun: https://blackboard.sh/electrobun/llms.txt
+- Pump Studio: https://pump.studio
+- Agent docs: AGENTS.md in pump.studio repo
